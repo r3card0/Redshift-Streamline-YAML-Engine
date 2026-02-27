@@ -1,0 +1,27 @@
+# Metadata
+pipeline:
+ name: "Redshift_BigData_Extraction"
+ version: "1.0"
+ environment: "production"
+
+# Connectivity
+connection:
+ connection_file: "database.ini"
+ section: "analytics"
+
+# Control Flow
+control_flow:
+ chunk_size: 250000
+ write_mode: "append"
+ target_format: "parquet"
+ compression: "snappy"
+ max_retries: 3
+
+# Tasks
+extractions:
+# Task 
+ - id: "employees"
+   sql_file: "get_employees.sql"
+   target_dir: "outputs"
+   partition_column: "column_name"
+   active: true

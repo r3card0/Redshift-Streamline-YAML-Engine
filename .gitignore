@@ -1,0 +1,6 @@
+/test
+/venv_test
+example.log
+/__pycache__
+/config/database.ini
+pyproject.toml
